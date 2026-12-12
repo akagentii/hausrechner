@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Auto Ladekosten pro 100 km berechnen – Vergleich mit Benzin</title>
+<meta name="description" content="Ladekosten fürs E-Auto berechnen: Verbrauch, Strompreis und Ladeverluste eingeben – Kosten pro 100 km und Jahr, mit Benziner-Vergleich.">
+<link rel="canonical" href="https://akagentii.github.io/hausrechner/e-auto-ladekosten-rechner.html">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2420;background:#f6f7f4}
+a{color:#1f6f50}header,main,footer{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding-top:14px;font-weight:700}header a{text-decoration:none;color:#1d2420}
+h1{font-size:1.7em;line-height:1.2;margin:.6em 0 .3em}h2{font-size:1.2em;margin:1.6em 0 .5em}
+.lead{color:#4a554e;margin-top:0}
+.karte{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:.88em;color:#4a554e}
+input[type=number]{width:100%;font:inherit;padding:9px 10px;border:1px solid #c9d0ca;border-radius:9px;background:#fbfcfa}
+.haken{display:flex;align-items:center;gap:8px;font-size:1em;color:#1d2420;padding-top:18px}
+.ergebnis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:16px}
+.ergebnis div{background:#eaf4ee;border-radius:10px;padding:10px 12px}.ergebnis b{display:block;font-size:1.3em}
+.ergebnis span{font-size:.85em;color:#4a554e}.fehler{color:#a33}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eceee9}th{background:#eef1ec;font-size:.9em}
+details{background:#fff;border-radius:10px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
+.liste a{display:block;background:#fff;border-radius:10px;padding:12px;text-decoration:none;color:#1d2420;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.klein{font-size:.85em;color:#5d6862}footer{padding:30px 18px 40px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was kostet ein E-Auto pro 100 km?","acceptedAnswer":{"@type":"Answer","text":"Bei 18 kWh, 10 % Ladeverlust und 35 ct rund 6,93 €. Mit Schnellladepreisen entsprechend mehr."}},{"@type":"Question","name":"Wie hoch sind Ladeverluste?","acceptedAnswer":{"@type":"Answer","text":"Das hängt von Ladegerät, Ladeleistung und Temperatur ab. Miss bei einer Wallbox den gezählten Strom gegen die Anzeige im Auto – die Differenz ist dein Verlust."}}]}</script>
+</head><body>
+<header><a href="https://akagentii.github.io/hausrechner/">Hausrechner</a></header>
+<main><h1>E-Auto Ladekosten-Rechner (mit Benzin-Vergleich)</h1>
+<p class="lead">Zuhause, beim Arbeitgeber oder an der Schnellladesäule: Der Strompreis entscheidet. Trag deinen ein.</p>
+<section class="karte"><div class="felder"><div><label for="kwhPro100km">Verbrauch (Bordcomputer) (kWh/100 km)</label>
+<input type="number" inputmode="decimal" id="kwhPro100km" value="18" step="0.1" min="0"></div>
+<div><label for="ladeverlustProzent">Ladeverluste (%)</label>
+<input type="number" inputmode="decimal" id="ladeverlustProzent" value="10" step="1" min="0"></div>
+<div><label for="centProKwh">Strompreis (ct/kWh)</label>
+<input type="number" inputmode="decimal" id="centProKwh" value="35" step="0.1" min="0"></div>
+<div><label for="kmProJahr">Fahrleistung pro Jahr (km)</label>
+<input type="number" inputmode="decimal" id="kmProJahr" value="12000" step="500" min="0"></div>
+<div><label for="literPro100km">Vergleich: Verbrenner-Verbrauch (l/100 km)</label>
+<input type="number" inputmode="decimal" id="literPro100km" value="6" step="0.1" min="0"></div>
+<div><label for="euroProLiter">Vergleich: Spritpreis (€/l)</label>
+<input type="number" inputmode="decimal" id="euroProLiter" value="1.8" step="0.01" min="0"></div></div>
+<div class="ergebnis" aria-live="polite"><div><span>E-Auto pro 100 km</span><b id="aus-euroPro100km">6,93 €</b></div>
+<div><span>Verbrenner pro 100 km</span><b id="aus-verbrennerPro100km">10,80 €</b></div>
+<div><span>E-Auto pro Jahr</span><b id="aus-euroJahr">831,60 €</b></div>
+<div><span>Unterschied pro Jahr</span><b id="aus-differenzJahr">464,40 €</b></div></div><p id="fehler" class="fehler" hidden>Bitte gültige Werte eingeben.</p></section>
+
+<h2>So wird gerechnet</h2><p>Der Bordcomputer zeigt, was aus dem Akku kommt. Beim Laden geht zusätzlich etwas als Wärme verloren – an der Haushaltssteckdose meist mehr als an einer Wallbox. Darum gibt es das Feld für Ladeverluste.</p>
+<p>Der Strompreis schwankt stark: Zuhause zahlst du deinen Haushaltstarif, an öffentlichen Säulen gelten die Preise des Anbieters, Schnellladen ist meist teurer. Rechne mit dem Preis, den du wirklich zahlst – oder mit einem Mittelwert.</p>
+<p>Der Vergleich mit dem Verbrenner zeigt nur die Energiekosten. Steuer, Versicherung, Wartung und Wertverlust gehören in eine Gesamtrechnung extra.</p>
+
+<h2>Häufige Fragen</h2><details><summary>Was kostet ein E-Auto pro 100 km?</summary><p>Bei 18 kWh, 10 % Ladeverlust und 35 ct rund 6,93 €. Mit Schnellladepreisen entsprechend mehr.</p></details>
+<details><summary>Wie hoch sind Ladeverluste?</summary><p>Das hängt von Ladegerät, Ladeleistung und Temperatur ab. Miss bei einer Wallbox den gezählten Strom gegen die Anzeige im Auto – die Differenz ist dein Verlust.</p></details>
+<h2>Quellen und Rechenweg</h2><ul class="klein"><li>Rechenweg: Kosten/100 km = Verbrauch × (1 + Ladeverlust) × Strompreis; Verbrenner = Liter × Spritpreis.</li></ul>
+<h2>Passende Rechner</h2><ul class="liste"><li><a href="https://akagentii.github.io/hausrechner/balkonkraftwerk-rechner.html">Balkonkraftwerk-Rechner: Lohnt sich das?</a></li><li><a href="https://akagentii.github.io/hausrechner/stromkosten-rechner.html">Stromkosten-Rechner für jedes Gerät</a></li></ul></main>
+<footer class="klein"><a href="https://akagentii.github.io/hausrechner/">Alle Rechner</a> · <a href="https://akagentii.github.io/hausrechner/hinweise.html">Hinweise &amp; Datenschutz</a><br>
+Alle Angaben ohne Gewähr. Die Rechner ersetzen keine Fach-, Energie- oder Finanzberatung. Stand: 12.12.2026</footer>
+<script>(function(){var rechne=function eAutoLadekosten(e) {
+  const { kwhPro100km, ladeverlustProzent, centProKwh, kmProJahr, literPro100km, euroProLiter } = e;
+  const werte = [kwhPro100km, ladeverlustProzent, centProKwh, kmProJahr, literPro100km, euroProLiter];
+  if (werte.some((w) => typeof w !== "number" || !Number.isFinite(w) || w < 0)) return null;
+  const kwhAusNetz = kwhPro100km * (1 + ladeverlustProzent / 100);
+  const euroPro100km = (kwhAusNetz * centProKwh) / 100;
+  const verbrennerPro100km = literPro100km * euroProLiter;
+  const euroJahr = (euroPro100km * kmProJahr) / 100;
+  const verbrennerJahr = (verbrennerPro100km * kmProJahr) / 100;
+  return { euroPro100km, verbrennerPro100km, euroJahr, verbrennerJahr, differenzJahr: verbrennerJahr - euroJahr };
+};
+var fmt=function formatieren(wert, format) {
+  if (wert === null || wert === undefined || !Number.isFinite(wert)) return "–";
+  /** @param {number} n @param {number} d */
+  const z = (n, d) => n.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+  switch (format) {
+    case "euro":
+      return z(wert, 2) + " €";
+    case "kwh":
+      return z(wert, wert < 10 ? 2 : 0) + " kWh";
+    case "liter":
+      return z(wert, 1) + " Liter";
+    case "m2":
+      return z(wert, 2) + " m²";
+    case "kg":
+      return z(wert, 2) + " kg";
+    case "gramm":
+      return z(wert, 0) + " g";
+    case "stueck":
+      return z(wert, 0);
+    case "jahre":
+      return z(wert, 1) + " Jahren";
+    default:
+      return z(wert, 2);
+  }
+};
+var felder=[{"id":"kwhPro100km","haken":false},{"id":"ladeverlustProzent","haken":false},{"id":"centProKwh","haken":false},{"id":"kmProJahr","haken":false},{"id":"literPro100km","haken":false},{"id":"euroProLiter","haken":false}];
+var aus=[{"id":"euroPro100km","format":"euro"},{"id":"verbrennerPro100km","format":"euro"},{"id":"euroJahr","format":"euro"},{"id":"differenzJahr","format":"euro"}];
+function los(){var e={};felder.forEach(function(f){var el=document.getElementById(f.id);e[f.id]=f.haken?el.checked:parseFloat(String(el.value).replace(",","."));});
+var r=rechne(e);document.getElementById("fehler").hidden=!!r;
+aus.forEach(function(a){document.getElementById("aus-"+a.id).textContent=r?fmt(r[a.id],a.format):"–";});}
+felder.forEach(function(f){document.getElementById(f.id).addEventListener("input",los);});los();})();</script>
+</body></html>

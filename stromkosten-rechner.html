@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stromkosten berechnen – Rechner für jedes Gerät pro Stunde und Jahr</title>
+<meta name="description" content="Stromkosten eines Geräts berechnen: Watt, Laufzeit und Strompreis eingeben – Kosten pro Stunde, Monat und Jahr sofort sehen.">
+<link rel="canonical" href="https://akagentii.github.io/hausrechner/stromkosten-rechner.html">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2420;background:#f6f7f4}
+a{color:#1f6f50}header,main,footer{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding-top:14px;font-weight:700}header a{text-decoration:none;color:#1d2420}
+h1{font-size:1.7em;line-height:1.2;margin:.6em 0 .3em}h2{font-size:1.2em;margin:1.6em 0 .5em}
+.lead{color:#4a554e;margin-top:0}
+.karte{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:.88em;color:#4a554e}
+input[type=number]{width:100%;font:inherit;padding:9px 10px;border:1px solid #c9d0ca;border-radius:9px;background:#fbfcfa}
+.haken{display:flex;align-items:center;gap:8px;font-size:1em;color:#1d2420;padding-top:18px}
+.ergebnis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:16px}
+.ergebnis div{background:#eaf4ee;border-radius:10px;padding:10px 12px}.ergebnis b{display:block;font-size:1.3em}
+.ergebnis span{font-size:.85em;color:#4a554e}.fehler{color:#a33}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eceee9}th{background:#eef1ec;font-size:.9em}
+details{background:#fff;border-radius:10px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
+.liste a{display:block;background:#fff;border-radius:10px;padding:12px;text-decoration:none;color:#1d2420;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.klein{font-size:.85em;color:#5d6862}footer{padding:30px 18px 40px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie rechne ich Watt in Kosten um?","acceptedAnswer":{"@type":"Answer","text":"Watt × Stunden ÷ 1.000 = kWh. Dann kWh × Preis pro kWh. Beispiel: 2.000 W × 1 h = 2 kWh; bei 35 ct sind das 70 ct."}},{"@type":"Question","name":"Was ist der Unterschied zwischen Watt und kWh?","acceptedAnswer":{"@type":"Answer","text":"Watt ist die Leistung in einem Moment. Kilowattstunden sind die verbrauchte Energie über die Zeit – und nur die steht auf der Rechnung."}},{"@type":"Question","name":"Kostet Standby wirklich etwas?","acceptedAnswer":{"@type":"Answer","text":"Ja. 5 Watt rund um die Uhr sind 43,8 kWh im Jahr, bei 35 ct also rund 15 € – pro Gerät."}}]}</script>
+</head><body>
+<header><a href="https://akagentii.github.io/hausrechner/">Hausrechner</a></header>
+<main><h1>Stromkosten-Rechner für jedes Gerät</h1>
+<p class="lead">Wie viel kostet ein Gerät im Jahr? Leistung in Watt, Laufzeit und deinen Strompreis eingeben – fertig.</p>
+<section class="karte"><div class="felder"><div><label for="watt">Leistung (Watt)</label>
+<input type="number" inputmode="decimal" id="watt" value="100" step="1" min="0"></div>
+<div><label for="stundenProTag">Laufzeit pro Tag (Stunden)</label>
+<input type="number" inputmode="decimal" id="stundenProTag" value="4" step="0.5" min="0"></div>
+<div><label for="tageProJahr">Tage pro Jahr (Tage)</label>
+<input type="number" inputmode="decimal" id="tageProJahr" value="365" step="1" min="0"></div>
+<div><label for="centProKwh">Strompreis (ct/kWh)</label>
+<input type="number" inputmode="decimal" id="centProKwh" value="35" step="0.1" min="0"></div></div>
+<div class="ergebnis" aria-live="polite"><div><span>Kosten pro Stunde</span><b id="aus-euroStunde">0,04 €</b></div>
+<div><span>Kosten pro Monat</span><b id="aus-euroMonat">4,26 €</b></div>
+<div><span>Kosten pro Jahr</span><b id="aus-euroJahr">51,10 €</b></div>
+<div><span>Verbrauch pro Jahr</span><b id="aus-kwhJahr">146 kWh</b></div></div><p id="fehler" class="fehler" hidden>Bitte gültige Werte eingeben.</p></section>
+
+<h2>So wird gerechnet</h2><p>Die Rechnung ist einfach: Leistung in Watt mal Stunden geteilt durch 1.000 ergibt Kilowattstunden (kWh). Kilowattstunden mal Strompreis ergibt die Kosten.</p>
+<p>Ein Gerät mit 100 Watt, das 4 Stunden am Tag läuft, braucht 0,4 kWh am Tag und 146 kWh im Jahr. Bei 35 ct/kWh sind das 51,10 € im Jahr.</p>
+<p>Die Watt-Angabe auf dem Typenschild ist die Höchstleistung. Viele Geräte brauchen im Alltag weniger. Wer es genau wissen will, steckt ein Strommessgerät dazwischen und liest den echten Verbrauch ab.</p>
+<p>Den Strompreis findest du auf deiner Stromrechnung als „Arbeitspreis“ in Cent je kWh. Der voreingestellte Wert von 35 ct ist nur ein Beispiel.</p>
+
+<h2>Häufige Fragen</h2><details><summary>Wie rechne ich Watt in Kosten um?</summary><p>Watt × Stunden ÷ 1.000 = kWh. Dann kWh × Preis pro kWh. Beispiel: 2.000 W × 1 h = 2 kWh; bei 35 ct sind das 70 ct.</p></details>
+<details><summary>Was ist der Unterschied zwischen Watt und kWh?</summary><p>Watt ist die Leistung in einem Moment. Kilowattstunden sind die verbrauchte Energie über die Zeit – und nur die steht auf der Rechnung.</p></details>
+<details><summary>Kostet Standby wirklich etwas?</summary><p>Ja. 5 Watt rund um die Uhr sind 43,8 kWh im Jahr, bei 35 ct also rund 15 € – pro Gerät.</p></details>
+<h2>Quellen und Rechenweg</h2><ul class="klein"><li>Rechenweg: Energie (kWh) = Leistung (kW) × Zeit (h).</li></ul>
+<h2>Passende Rechner</h2><ul class="liste"><li><a href="https://akagentii.github.io/hausrechner/stromkosten-heizluefter.html">Heizlüfter Stromkosten berechnen</a></li><li><a href="https://akagentii.github.io/hausrechner/stromkosten-pc.html">PC Stromkosten berechnen</a></li><li><a href="https://akagentii.github.io/hausrechner/stromkosten-kuehlschrank.html">Kühlschrank Stromkosten berechnen</a></li><li><a href="https://akagentii.github.io/hausrechner/balkonkraftwerk-rechner.html">Balkonkraftwerk-Rechner: Lohnt sich das?</a></li></ul></main>
+<footer class="klein"><a href="https://akagentii.github.io/hausrechner/">Alle Rechner</a> · <a href="https://akagentii.github.io/hausrechner/hinweise.html">Hinweise &amp; Datenschutz</a><br>
+Alle Angaben ohne Gewähr. Die Rechner ersetzen keine Fach-, Energie- oder Finanzberatung. Stand: 12.12.2026</footer>
+<script>(function(){var rechne=function stromkosten(e) {
+  const { watt, stundenProTag, tageProJahr, centProKwh } = e;
+  const werte = [watt, stundenProTag, tageProJahr, centProKwh];
+  if (werte.some((w) => typeof w !== "number" || !Number.isFinite(w) || w < 0)) return null;
+  if (stundenProTag > 24 || tageProJahr > 366) return null;
+  const kwhJahr = (watt * stundenProTag * tageProJahr) / 1000;
+  const euroJahr = (kwhJahr * centProKwh) / 100;
+  return {
+    kwhJahr,
+    euroJahr,
+    euroMonat: euroJahr / 12,
+    euroStunde: ((watt / 1000) * centProKwh) / 100,
+  };
+};
+var fmt=function formatieren(wert, format) {
+  if (wert === null || wert === undefined || !Number.isFinite(wert)) return "–";
+  /** @param {number} n @param {number} d */
+  const z = (n, d) => n.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+  switch (format) {
+    case "euro":
+      return z(wert, 2) + " €";
+    case "kwh":
+      return z(wert, wert < 10 ? 2 : 0) + " kWh";
+    case "liter":
+      return z(wert, 1) + " Liter";
+    case "m2":
+      return z(wert, 2) + " m²";
+    case "kg":
+      return z(wert, 2) + " kg";
+    case "gramm":
+      return z(wert, 0) + " g";
+    case "stueck":
+      return z(wert, 0);
+    case "jahre":
+      return z(wert, 1) + " Jahren";
+    default:
+      return z(wert, 2);
+  }
+};
+var felder=[{"id":"watt","haken":false},{"id":"stundenProTag","haken":false},{"id":"tageProJahr","haken":false},{"id":"centProKwh","haken":false}];
+var aus=[{"id":"euroStunde","format":"euro"},{"id":"euroMonat","format":"euro"},{"id":"euroJahr","format":"euro"},{"id":"kwhJahr","format":"kwh"}];
+function los(){var e={};felder.forEach(function(f){var el=document.getElementById(f.id);e[f.id]=f.haken?el.checked:parseFloat(String(el.value).replace(",","."));});
+var r=rechne(e);document.getElementById("fehler").hidden=!!r;
+aus.forEach(function(a){document.getElementById("aus-"+a.id).textContent=r?fmt(r[a.id],a.format):"–";});}
+felder.forEach(function(f){document.getElementById(f.id).addEventListener("input",los);});los();})();</script>
+</body></html>

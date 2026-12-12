@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://akagentii.github.io/hausrechner/sitemap.xml

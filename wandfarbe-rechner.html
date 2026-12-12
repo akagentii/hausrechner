@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie viel Farbe brauche ich? Wandfarbe-Rechner für Zimmer und Wohnung</title>
+<meta name="description" content="Wandfarbe berechnen: Raummaße eingeben, Fenster und Türen abziehen – Liter und Eimer für 1 oder 2 Anstriche sofort sehen.">
+<link rel="canonical" href="https://akagentii.github.io/hausrechner/wandfarbe-rechner.html">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2420;background:#f6f7f4}
+a{color:#1f6f50}header,main,footer{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding-top:14px;font-weight:700}header a{text-decoration:none;color:#1d2420}
+h1{font-size:1.7em;line-height:1.2;margin:.6em 0 .3em}h2{font-size:1.2em;margin:1.6em 0 .5em}
+.lead{color:#4a554e;margin-top:0}
+.karte{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:.88em;color:#4a554e}
+input[type=number]{width:100%;font:inherit;padding:9px 10px;border:1px solid #c9d0ca;border-radius:9px;background:#fbfcfa}
+.haken{display:flex;align-items:center;gap:8px;font-size:1em;color:#1d2420;padding-top:18px}
+.ergebnis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:16px}
+.ergebnis div{background:#eaf4ee;border-radius:10px;padding:10px 12px}.ergebnis b{display:block;font-size:1.3em}
+.ergebnis span{font-size:.85em;color:#4a554e}.fehler{color:#a33}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eceee9}th{background:#eef1ec;font-size:.9em}
+details{background:#fff;border-radius:10px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
+.liste a{display:block;background:#fff;border-radius:10px;padding:12px;text-decoration:none;color:#1d2420;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.klein{font-size:.85em;color:#5d6862}footer{padding:30px 18px 40px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie viel Farbe für ein 20-m²-Zimmer?","acceptedAnswer":{"@type":"Answer","text":"Die Bodenfläche hilft wenig – entscheidend ist die Wandfläche. Ein Raum mit 5 × 4 m und 2,5 m Höhe hat 45 m² Wände. Bei 8 m²/l und zwei Anstrichen sind das gut 11 Liter (ohne Fenster und Türen)."}},{"@type":"Question","name":"Wie viel Farbe für 50 m² Wohnung?","acceptedAnswer":{"@type":"Answer","text":"Grob gilt: Die Wandfläche ist etwa das Zwei- bis Dreifache der Bodenfläche. Genau wird es, wenn du Raum für Raum hier eingibst und die Liter addierst."}},{"@type":"Question","name":"Was passiert mit übrig gebliebener Farbe?","acceptedAnswer":{"@type":"Answer","text":"Gut verschlossen hält sie lange und ist praktisch für Ausbesserungen. Eingetrocknete Reste gehören in den Restmüll, flüssige zum Wertstoffhof."}}]}</script>
+</head><body>
+<header><a href="https://akagentii.github.io/hausrechner/">Hausrechner</a></header>
+<main><h1>Wandfarbe-Rechner: Wie viel Farbe brauche ich?</h1>
+<p class="lead">Nicht zu viel kaufen, nicht mitten im Streichen nachkaufen: Raum ausmessen, eintragen, fertig.</p>
+<section class="karte"><div class="felder"><div><label for="laengeM">Raumlänge (m)</label>
+<input type="number" inputmode="decimal" id="laengeM" value="4" step="0.1" min="0"></div>
+<div><label for="breiteM">Raumbreite (m)</label>
+<input type="number" inputmode="decimal" id="breiteM" value="3" step="0.1" min="0"></div>
+<div><label for="hoeheM">Raumhöhe (m)</label>
+<input type="number" inputmode="decimal" id="hoeheM" value="2.5" step="0.05" min="0"></div>
+<div><label for="abzugM2">Fenster und Türen abziehen (m²)</label>
+<input type="number" inputmode="decimal" id="abzugM2" value="4" step="0.5" min="0"></div>
+<label class="haken"><input type="checkbox" id="decke"> Decke mitstreichen</label>
+<div><label for="anstriche">Anzahl Anstriche</label>
+<input type="number" inputmode="decimal" id="anstriche" value="2" step="1" min="0"></div>
+<div><label for="m2ProLiter">Ergiebigkeit (steht auf dem Eimer) (m²/Liter)</label>
+<input type="number" inputmode="decimal" id="m2ProLiter" value="8" step="0.5" min="0"></div>
+<div><label for="eimerLiter">Eimergröße (Liter)</label>
+<input type="number" inputmode="decimal" id="eimerLiter" value="5" step="0.5" min="0"></div></div>
+<div class="ergebnis" aria-live="polite"><div><span>Zu streichende Fläche</span><b id="aus-flaecheM2">31,00 m²</b></div>
+<div><span>Farbe insgesamt</span><b id="aus-liter">7,8 Liter</b></div>
+<div><span>Eimer kaufen</span><b id="aus-eimer">2</b></div></div><p id="fehler" class="fehler" hidden>Bitte gültige Werte eingeben.</p></section>
+
+<h2>So wird gerechnet</h2><p>Die Wandfläche ist der Umfang des Raums mal die Höhe: (Länge + Breite) × 2 × Höhe. Davon ziehst du Fenster und Türen ab. Ein normales Fenster hat etwa 1,5 bis 2 m², eine Tür etwa 2 m² – miss am besten nach.</p>
+<p>Wie weit ein Liter reicht, steht auf dem Eimer als Ergiebigkeit („reicht für ca. … m² pro Liter“). Raue Wände, Raufaser und starke Farbwechsel brauchen mehr – dann lieber mit dem unteren Wert rechnen.</p>
+<p>Zwei Anstriche sind normal, wenn sich die Farbe ändert oder die Wand saugt. Bei frischem Weiß auf Weiß reicht oft einer.</p>
+
+<h2>Häufige Fragen</h2><details><summary>Wie viel Farbe für ein 20-m²-Zimmer?</summary><p>Die Bodenfläche hilft wenig – entscheidend ist die Wandfläche. Ein Raum mit 5 × 4 m und 2,5 m Höhe hat 45 m² Wände. Bei 8 m²/l und zwei Anstrichen sind das gut 11 Liter (ohne Fenster und Türen).</p></details>
+<details><summary>Wie viel Farbe für 50 m² Wohnung?</summary><p>Grob gilt: Die Wandfläche ist etwa das Zwei- bis Dreifache der Bodenfläche. Genau wird es, wenn du Raum für Raum hier eingibst und die Liter addierst.</p></details>
+<details><summary>Was passiert mit übrig gebliebener Farbe?</summary><p>Gut verschlossen hält sie lange und ist praktisch für Ausbesserungen. Eingetrocknete Reste gehören in den Restmüll, flüssige zum Wertstoffhof.</p></details>
+<h2>Quellen und Rechenweg</h2><ul class="klein"><li>Rechenweg: Wandfläche = 2 × (Länge + Breite) × Höhe − Öffnungen; Liter = Fläche × Anstriche ÷ Ergiebigkeit.</li></ul>
+<h2>Passende Rechner</h2><ul class="liste"><li><a href="https://akagentii.github.io/hausrechner/tapeten-rechner.html">Tapeten-Rechner: Wie viele Rollen brauche ich?</a></li><li><a href="https://akagentii.github.io/hausrechner/laminat-rechner.html">Laminat-Rechner: Wie viele Pakete brauche ich?</a></li><li><a href="https://akagentii.github.io/hausrechner/fliesen-rechner.html">Fliesen-Rechner: Wie viele Fliesen brauche ich?</a></li></ul></main>
+<footer class="klein"><a href="https://akagentii.github.io/hausrechner/">Alle Rechner</a> · <a href="https://akagentii.github.io/hausrechner/hinweise.html">Hinweise &amp; Datenschutz</a><br>
+Alle Angaben ohne Gewähr. Die Rechner ersetzen keine Fach-, Energie- oder Finanzberatung. Stand: 12.12.2026</footer>
+<script>(function(){var rechne=function wandfarbe(e) {
+  const { laengeM, breiteM, hoeheM, abzugM2, decke, anstriche, m2ProLiter, eimerLiter } = e;
+  const werte = [laengeM, breiteM, hoeheM, abzugM2, anstriche, m2ProLiter, eimerLiter];
+  if (werte.some((w) => typeof w !== "number" || !Number.isFinite(w) || w < 0)) return null;
+  if (m2ProLiter === 0 || eimerLiter === 0) return null;
+  const waende = Math.max(0, 2 * (laengeM + breiteM) * hoeheM - abzugM2);
+  const flaecheM2 = waende + (decke ? laengeM * breiteM : 0);
+  const liter = (flaecheM2 * anstriche) / m2ProLiter;
+  // Aufrunden mit kleiner Toleranz: 10,000000001 Liter sind Rechenrauschen,
+  // kein elfter Liter.
+  const eimer = Math.ceil(liter / eimerLiter - 1e-9);
+  return { flaecheM2, liter, eimer };
+};
+var fmt=function formatieren(wert, format) {
+  if (wert === null || wert === undefined || !Number.isFinite(wert)) return "–";
+  /** @param {number} n @param {number} d */
+  const z = (n, d) => n.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+  switch (format) {
+    case "euro":
+      return z(wert, 2) + " €";
+    case "kwh":
+      return z(wert, wert < 10 ? 2 : 0) + " kWh";
+    case "liter":
+      return z(wert, 1) + " Liter";
+    case "m2":
+      return z(wert, 2) + " m²";
+    case "kg":
+      return z(wert, 2) + " kg";
+    case "gramm":
+      return z(wert, 0) + " g";
+    case "stueck":
+      return z(wert, 0);
+    case "jahre":
+      return z(wert, 1) + " Jahren";
+    default:
+      return z(wert, 2);
+  }
+};
+var felder=[{"id":"laengeM","haken":false},{"id":"breiteM","haken":false},{"id":"hoeheM","haken":false},{"id":"abzugM2","haken":false},{"id":"decke","haken":true},{"id":"anstriche","haken":false},{"id":"m2ProLiter","haken":false},{"id":"eimerLiter","haken":false}];
+var aus=[{"id":"flaecheM2","format":"m2"},{"id":"liter","format":"liter"},{"id":"eimer","format":"stueck"}];
+function los(){var e={};felder.forEach(function(f){var el=document.getElementById(f.id);e[f.id]=f.haken?el.checked:parseFloat(String(el.value).replace(",","."));});
+var r=rechne(e);document.getElementById("fehler").hidden=!!r;
+aus.forEach(function(a){document.getElementById("aus-"+a.id).textContent=r?fmt(r[a.id],a.format):"–";});}
+felder.forEach(function(f){document.getElementById(f.id).addEventListener("input",los);});los();})();</script>
+</body></html>
